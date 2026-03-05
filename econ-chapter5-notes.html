@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAL A2 Economics | Chapter 5 — Government Intervention</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0f; --surface:#111118; --surface2:#18181f;
+    --accent:#e8b86d; --accent2:#6db8e8; --accent3:#b86de8;
+    --green:#6de8a0; --red:#e86d6d; --text:#e8e8f0;
+    --muted:#7878a0; --border:#2a2a3a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
+
+  /* GATE */
+  #gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+  .gate-logo{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;}
+  .gate-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;}
+  .gate-title span{color:var(--accent);}
+  .gate-sub{color:var(--muted);font-size:0.9rem;text-align:center;}
+  .gate-input-wrap{display:flex;gap:0.75rem;align-items:center;background:var(--surface);border:1px solid var(--border);padding:0.75rem 1.25rem;border-radius:2px;width:320px;}
+  .gate-input-wrap:focus-within{border-color:var(--accent);}
+  #pwInput{background:none;border:none;outline:none;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:1rem;flex:1;letter-spacing:0.15em;}
+  #pwInput::placeholder{color:var(--muted);letter-spacing:0.05em;font-size:0.85rem;}
+  #pwBtn{background:var(--accent);color:var(--bg);border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;font-weight:600;padding:0.4rem 0.9rem;border-radius:2px;letter-spacing:0.08em;text-transform:uppercase;}
+  #pwBtn:hover{opacity:0.85;}
+  #pwError{color:var(--red);font-size:0.8rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.05em;display:none;}
+  #content{display:none;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:1.25rem;height:56px;overflow-x:auto;}
+  nav .logo{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.1em;white-space:nowrap;}
+  nav a{font-size:0.7rem;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s;white-space:nowrap;}
+  nav a:hover{color:var(--accent);}
+
+  /* HERO */
+  .hero{padding:5rem 2rem 4rem;max-width:960px;margin:0 auto;}
+  .hero-tag{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;}
+  .hero-tag::before{content:'';display:block;width:2rem;height:1px;background:var(--accent);}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;margin-bottom:1.5rem;}
+  h1 span{color:var(--accent);}
+  .hero-sub{color:var(--muted);font-size:1rem;max-width:560px;}
+
+  main{max-width:960px;margin:0 auto;padding:0 2rem 6rem;}
+
+  .section-block{margin-bottom:3.5rem;border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+  .section-header{background:var(--surface);padding:1.25rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+  .section-header:hover{background:var(--surface2);}
+  .section-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);background:rgba(232,184,109,0.1);padding:0.25rem 0.6rem;border-radius:2px;white-space:nowrap;}
+  .section-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;flex:1;}
+  .toggle-icon{font-size:1.1rem;color:var(--muted);transition:transform 0.3s;}
+  .section-body{padding:2rem;}
+
+  h2{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent2);margin:2rem 0 0.9rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+  h2:first-child{margin-top:0;}
+  h2::before{content:'';display:block;width:3px;height:1rem;background:var(--accent2);flex-shrink:0;}
+  h3{font-size:0.88rem;color:var(--accent);font-weight:600;margin:1.2rem 0 0.5rem;text-transform:uppercase;letter-spacing:0.08em;}
+  p{color:#c8c8d8;font-size:0.91rem;margin-bottom:0.7rem;}
+
+  .def-box{background:rgba(109,184,232,0.06);border-left:3px solid var(--accent2);padding:0.8rem 1.2rem;margin:0.7rem 0;border-radius:0 2px 2px 0;font-size:0.87rem;}
+  .def-box strong{color:var(--accent2);}
+  .exam-tip{background:rgba(232,184,109,0.06);border-left:3px solid var(--accent);padding:0.8rem 1.2rem;margin:0.7rem 0;border-radius:0 2px 2px 0;font-size:0.87rem;}
+  .exam-tip::before{content:'★ EXAM TIP — ';font-weight:700;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:0.73rem;letter-spacing:0.05em;}
+
+  .table-wrap{overflow-x:auto;margin:1rem 0;}
+  table{width:100%;border-collapse:collapse;font-size:0.83rem;}
+  th{background:var(--surface);color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.7rem 1rem;text-align:left;border-bottom:2px solid var(--border);}
+  td{padding:0.65rem 1rem;border-bottom:1px solid var(--border);color:#c8c8d8;vertical-align:top;}
+  tr:hover td{background:var(--surface2);}
+  td:first-child{color:var(--text);font-weight:500;}
+
+  .formula{font-family:'IBM Plex Mono',monospace;background:var(--surface);border:1px solid var(--border);padding:0.9rem 1.4rem;margin:0.7rem 0;font-size:0.88rem;border-radius:2px;color:var(--accent3);}
+  .formula span{color:var(--muted);font-size:0.73rem;}
+
+  .pro-con{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
+  .pro{background:rgba(109,232,160,0.06);border:1px solid rgba(109,232,160,0.2);padding:1rem;border-radius:2px;font-size:0.84rem;}
+  .pro strong{color:var(--green);display:block;margin-bottom:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+  .con{background:rgba(232,109,109,0.06);border:1px solid rgba(232,109,109,0.2);padding:1rem;border-radius:2px;font-size:0.84rem;}
+  .con strong{color:var(--red);display:block;margin-bottom:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+  .pro li,.con li{margin-left:1.2rem;margin-bottom:0.3rem;color:#c8c8d8;}
+
+  .question-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;margin-bottom:1.4rem;overflow:hidden;}
+  .q-header{padding:1rem 1.5rem;background:var(--surface2);display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);cursor:pointer;flex-wrap:wrap;}
+  .q-header:hover{background:rgba(232,184,109,0.05);}
+  .q-marks{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;background:rgba(232,184,109,0.15);color:var(--accent);padding:0.2rem 0.55rem;border-radius:2px;white-space:nowrap;}
+  .q-text{font-size:0.89rem;color:var(--text);flex:1;font-weight:500;}
+  .q-body{padding:1.5rem;display:none;border-top:1px solid var(--border);}
+  .q-body.open{display:block;}
+  .answer-section h4{font-size:0.73rem;color:var(--accent3);font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem;}
+  .mark-scheme{background:rgba(184,109,232,0.06);border-left:3px solid var(--accent3);padding:0.8rem 1.2rem;margin-top:1rem;border-radius:0 2px 2px 0;font-size:0.84rem;}
+  .mark-scheme strong{color:var(--accent3);font-family:'IBM Plex Mono',monospace;font-size:0.73rem;}
+
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.63rem;padding:0.15rem 0.5rem;border-radius:2px;margin-right:0.3rem;letter-spacing:0.05em;}
+  .tag-yr{background:rgba(109,232,160,0.15);color:var(--green);}
+
+  .div{height:1px;background:var(--border);margin:1.75rem 0;}
+  .obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1rem 0;}
+  .obj-card{background:var(--surface);border:1px solid var(--border);padding:1.1rem;border-radius:2px;}
+  .obj-card h4{font-size:0.78rem;color:var(--accent);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem;}
+  .obj-card p{font-size:0.81rem;color:#b0b0c8;}
+
+  .impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;margin:1rem 0;}
+  .impact-card{background:var(--surface);border:1px solid var(--border);padding:0.9rem 1rem;border-radius:2px;font-size:0.82rem;}
+  .impact-card .ic-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--accent3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;display:block;}
+  .impact-card p{font-size:0.81rem;color:#b8b8d0;margin:0;}
+
+  .back-top{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:var(--bg);width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;border-radius:2px;text-decoration:none;font-weight:700;}
+
+  @media(max-width:600px){.pro-con{grid-template-columns:1fr;}nav{gap:0.75rem;}.impact-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- GATE -->
+<div id="gate">
+  <div style="font-size:2.5rem">🔒</div>
+  <div class="gate-logo">IAL A2 Economics · Chapter 5</div>
+  <h2 class="gate-title">Government<br><span>Intervention</span></h2>
+  <p class="gate-sub">Enter your access password to unlock the full notes.</p>
+  <div class="gate-input-wrap">
+    <input id="pwInput" type="password" placeholder="Enter password..." autocomplete="off"/>
+    <button id="pwBtn" onclick="checkPw()">UNLOCK</button>
+  </div>
+  <span id="pwError">✕ Incorrect password. Try again.</span>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+<nav>
+  <span class="logo">IAL A2 — CH.5</span>
+  <a href="#s1">Case for Intervention</a>
+  <a href="#s2">Control Monopolies</a>
+  <a href="#s3">Promote Competition</a>
+  <a href="#s4">Protect Suppliers &amp; Workers</a>
+  <a href="#s5">Limits to Intervention</a>
+  <a href="#s6">Labour Market Intervention</a>
+  <a href="#pp">Past Papers</a>
+  <a href="#twenty">20-Mark Qs</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Edexcel IAL A2 Economics · Unit 3 · Chapter 5</div>
+  <h1>Government<br><span>Intervention</span></h1>
+  <p class="hero-sub">Complete exam notes — the case for intervention, monopoly regulation, competition policy, supplier and worker protections, limits of intervention, and labour market policies — plus past paper answers and the 10 most tested 20-mark questions.</p>
+</div>
+
+<main>
+
+<!-- =============================== -->
+<!-- S1: CASE FOR INTERVENTION -->
+<!-- =============================== -->
+<div class="section-block" id="s1">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">01</span>
+    <span class="section-title">The Case for Government Intervention</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Why Markets Fail — The Justification for Intervention</h2>
+    <p>Government intervention in product and labour markets is justified when free markets produce outcomes that are allocatively, productively, or dynamically inefficient, or when they generate unfair distributions of income and power. The key market failures that justify intervention are:</p>
+
+    <div class="table-wrap">
+    <table>
+      <tr><th>Market Failure</th><th>How it Manifests</th><th>Justification for Intervention</th></tr>
+      <tr><td>Monopoly / Market Power</td><td>P > MC → allocative inefficiency; deadweight welfare loss; high prices; restricted output; X-inefficiency; barriers blocking entry</td><td>Regulate prices, profits, quality; refer mergers to competition authority; break up monopolies</td></tr>
+      <tr><td>Monopsony Power</td><td>Buyer drives prices/wages below competitive level → suppliers and workers exploited; underpayment; reduced quality of supply</td><td>Minimum wage; restrictions on buyer power; procurement codes; nationalisation</td></tr>
+      <tr><td>Externalities</td><td>Production/consumption imposes costs (negative externalities) or generates benefits (positive externalities) not captured in market price</td><td>Taxes, subsidies, regulation to internalise externalities</td></tr>
+      <tr><td>Information Asymmetries</td><td>One side of the market has better information → market fails to allocate efficiently (adverse selection, moral hazard)</td><td>Disclosure requirements, quality standards, labelling regulations</td></tr>
+      <tr><td>Labour Market Failures</td><td>Monopsony, discrimination, immobility, inadequate training investment, exploitation</td><td>Minimum wage, anti-discrimination law, training subsidies, mobility grants</td></tr>
+      <tr><td>Equity/Distributional Concerns</td><td>Free markets distribute income unequally; essential services may be unaffordable for low-income groups</td><td>Regulation to ensure universal access; price controls; redistribution through taxation</td></tr>
+    </table>
+    </div>
+
+    <div class="exam-tip">The case for intervention rests on identifying a specific market failure — always link the intervention to the failure it is correcting. An examiner who asks "assess the case for government intervention" wants: (1) identify the market failure, (2) explain the resulting inefficiency, (3) state the appropriate intervention, (4) evaluate whether intervention actually corrects the failure or creates new problems (government failure).</div>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- S2: CONTROL MONOPOLIES & MERGERS -->
+<!-- =============================== -->
+<div class="section-block" id="s2">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">02</span>
+    <span class="section-title">Measures to Control Monopolies &amp; Mergers</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Price Regulation</h2>
+    <div class="def-box"><strong>Price Cap (RPI − X):</strong> The regulator sets a maximum price the monopolist can charge. The price cap rises with inflation (RPI) minus an efficiency factor (X) — forcing the firm to cut real prices by achieving productivity improvements of at least X% per year. Used by Ofgem (energy), Ofwat (water), Ofcom (telecoms).</div>
+    <div class="formula">Price cap: P ≤ RPI − X
+<span>// RPI = retail price inflation; X = required efficiency improvement</span>
+<span>// If RPI = 3% and X = 2%, price can rise by max 1% in real terms</span>
+<span>// Incentivises efficiency: if firm beats X target, it keeps the extra profit</span></div>
+
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>Capped below monopoly price → lower for consumers</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>Reduced from monopoly level; firm still earns supernormal if efficient</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>Productive efficiency incentivised — firm keeps savings above X</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>Risk: firm cuts quality to hit cost targets — needs quality monitoring alongside</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>Limited impact — still single provider</p></div>
+    </div>
+    <div class="exam-tip">Price cap regulation is the most commonly examined form. Key evaluation: the X factor is set by the regulator who has less information than the firm (asymmetric information) — if X is set too low, firm earns excess profit; too high → firm makes losses and underinvests. Regulatory capture is a major risk.</div>
+
+    <h2>Profit Regulation (Rate of Return)</h2>
+    <div class="def-box"><strong>Rate of Return Regulation:</strong> The regulator allows the monopolist to earn only a "fair" rate of return on its capital investment — typically the competitive rate of return. Any profit above this level must be returned to consumers (e.g. through lower prices).</div>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>Lower than unregulated monopoly — profit constrained</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>Limited to "fair" return — no supernormal profit</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>Weak incentive — firm guaranteed a return regardless of efficiency (Averch-Johnson effect: over-invests in capital to grow the regulated base)</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>Neutral or negative — no efficiency reward</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>Unchanged — still monopoly structure</p></div>
+    </div>
+
+    <h2>Quality Standards and Performance Targets</h2>
+    <div class="def-box"><strong>Quality Standards:</strong> Minimum quality requirements set by regulators — firms must meet these or face fines/licence revocation. Examples: Ofwat sets water quality standards; Ofsted inspects schools; CQC regulates healthcare quality.</div>
+    <div class="def-box"><strong>Performance Targets:</strong> Specific measurable targets set by regulators or government (e.g. train punctuality targets, hospital waiting time targets). Firm must report performance publicly — creates reputational pressure.</div>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>May rise if compliance costs are high — passed on to consumers</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>May fall if compliance is costly</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>Mixed — productive efficiency may fall (compliance cost) but allocative efficiency improves (quality closer to consumer needs)</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>✓ Direct improvement — the primary benefit</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>Unchanged unless multiple providers compete on quality</p></div>
+    </div>
+
+    <h2>Referral to Regulatory Authorities</h2>
+    <p>The <strong>Competition and Markets Authority (CMA)</strong> in the UK (and EU Commission in the EU) can:</p>
+    <p>① Investigate mergers that may substantially lessen competition — blocking or imposing conditions (e.g. requiring divestiture of specific businesses). ② Investigate markets where competition appears to be failing — ordering structural or behavioural remedies. ③ Impose fines of up to 10% of global turnover for anti-competitive behaviour (price-fixing, abuse of dominance). ④ Phase 1 and Phase 2 investigations: Phase 1 is an initial screening; Phase 2 is a full in-depth investigation of competition concerns.</p>
+    <div class="def-box"><strong>UK Definition of Monopoly:</strong> A firm with 25%+ market share. EU definition: dominant position (typically 40%+). Legal monopoly ≠ natural monopoly ≠ pure monopoly — context determines the threshold.</div>
+
+    <h2>Legislation to Control Mergers and Takeovers</h2>
+    <p>The Enterprise Act 2002 (UK) and EU Merger Regulation give authorities power to block mergers that would substantially lessen competition. Tests applied: ① Substantial Lessening of Competition (SLC) test — UK CMA. ② Significant Impediment to Effective Competition (SIEC) test — EU Commission. Authorities may: clear unconditionally; clear with conditions (remedies); prohibit entirely.</p>
+
+    <div class="div"></div>
+
+    <h3>Summary: Impact of Monopoly Control Measures</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Measure</th><th>Price</th><th>Profit</th><th>Efficiency</th><th>Quality</th><th>Choice</th></tr>
+      <tr><td>Price cap (RPI−X)</td><td>↓ (capped)</td><td>↓ but incentive to earn above cap via efficiency</td><td>✓ productive incentive</td><td>Risk of cuts</td><td>Unchanged</td></tr>
+      <tr><td>Rate of return reg.</td><td>↓</td><td>Capped to "fair" rate</td><td>✗ Averch-Johnson over-investment</td><td>Neutral</td><td>Unchanged</td></tr>
+      <tr><td>Quality standards</td><td>↑ risk (compliance cost)</td><td>↓ risk</td><td>Mixed</td><td>✓ direct</td><td>Unchanged</td></tr>
+      <tr><td>CMA referral/block</td><td>↓ (more competition)</td><td>↓ (competition)</td><td>✓ (competition pressure)</td><td>✓ (competition)</td><td>✓ (more firms)</td></tr>
+    </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- S3: PROMOTE COMPETITION -->
+<!-- =============================== -->
+<div class="section-block" id="s3">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">03</span>
+    <span class="section-title">Measures to Promote Competition &amp; Contestability</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Tax Incentives and Grants to Promote Small Businesses and FDI</h2>
+    <div class="def-box"><strong>Purpose:</strong> Reduce barriers to entry for new small firms; attract foreign direct investment (FDI) that increases the number of competitors in domestic markets.</div>
+    <p>Measures include: corporation tax reliefs for SMEs (UK Small Profits Rate); R&D tax credits; Enterprise Investment Scheme (EIS); enterprise zones with business rate relief; government grants for start-ups. For FDI: low corporation tax rates (Ireland 12.5%); bilateral investment treaties; streamlined regulatory approvals.</p>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>↓ — more firms competing → price competition</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>↓ for incumbents — competitive pressure</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>✓ — competition forces productive efficiency</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>✓ — firms compete on quality to retain customers</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>✓ — more firms, more products</p></div>
+    </div>
+
+    <h2>Deregulation</h2>
+    <div class="def-box"><strong>Deregulation:</strong> Removing or reducing government-imposed rules and barriers that restrict competition — lowering sunk costs, easing entry requirements, abolishing legal protections for incumbents. Makes markets more contestable.</div>
+    <p>Examples: UK financial services deregulation (Big Bang, 1986); EU airline deregulation (Open Skies); energy market deregulation (allowing new entrants to supply gas/electricity). Increases contestability — even if few new firms actually enter, the threat of entry disciplines incumbents.</p>
+    <div class="pro-con">
+      <div class="pro"><strong>✓ Benefits</strong>
+        <li>Lower barriers to entry → more competition → lower prices</li>
+        <li>Greater innovation — new entrants bring fresh ideas</li>
+        <li>Reduced compliance costs for all firms → lower average costs</li>
+        <li>Increases contestability without needing structural change</li>
+      </div>
+      <div class="con"><strong>✗ Risks</strong>
+        <li>Deregulation of financial services contributed to 2008 crisis — some regulation exists for good reason</li>
+        <li>Incumbent firms may use strategic deterrence (predatory pricing) to neutralise new entrants after deregulation</li>
+        <li>Consumer protection may be weakened if safety/quality rules are removed</li>
+        <li>Natural monopoly industries cannot be made competitive by deregulation alone</li>
+      </div>
+    </div>
+
+    <h2>Privatisation</h2>
+    <div class="def-box"><strong>Privatisation:</strong> Transfer of ownership of a state-owned enterprise (SOE) to the private sector. Motivated by the belief that private ownership creates stronger profit-maximisation incentives and more efficient resource use than public ownership.</div>
+    <p>UK examples: British Telecom (1984), British Gas (1986), British Airways (1987), Royal Mail (2013). Methods: sale of shares on stock market (IPO), trade sale, management buyout.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Impact</th><th>Argument FOR</th><th>Argument AGAINST / Evaluation</th></tr>
+      <tr><td>Price</td><td>Competition from privatisation → lower prices (e.g. BT long-distance calls fell dramatically after privatisation)</td><td>If privatised as unregulated monopoly → prices may RISE (profit maximisation replaces welfare maximisation)</td></tr>
+      <tr><td>Profit</td><td>Stronger profit motive → efficiency drive; shareholders rewarded</td><td>Profit now flows to private shareholders rather than back to public — public loses dividend income from profitable SOEs</td></tr>
+      <tr><td>Efficiency</td><td>Private ownership → shareholder pressure → productive efficiency; X-inefficiency reduced; no political interference in investment decisions</td><td>Natural monopoly industries gain no efficiency benefit from privatisation without competition — only regulation changes, not competitive dynamics</td></tr>
+      <tr><td>Quality</td><td>Competitive pressure post-privatisation improves quality (BT, airlines)</td><td>UK rail post-privatisation: fragmented system → coordination failures; reliability and punctuality problems; re-nationalisation debate ongoing</td></tr>
+      <tr><td>Choice</td><td>More firms enter post-privatisation → more choice (telecom, energy markets)</td><td>In natural monopoly utilities, privatisation alone doesn't create choice — competition must be introduced separately (unbundling networks)</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">Privatisation is only effective at increasing competition if barriers to entry are low and the market is NOT a natural monopoly. Privatising a natural monopoly without simultaneously introducing competition simply replaces a public monopoly with a private monopoly — same structure, different owner. Regulation is still essential. This is the key evaluative point.</div>
+
+    <h2>Competitive Tendering for Public Sector Contracts</h2>
+    <div class="def-box"><strong>Competitive Tendering:</strong> Government services are put out to competitive tender — private firms bid to provide a public service (e.g. refuse collection, hospital cleaning, rail franchises). The lowest-cost (or best-value) bidder wins the contract.</div>
+    <p>Introduces competition into public services without full privatisation — maintains public funding/oversight while using private sector efficiency. Examples: NHS cleaning contracts, school meals, defence procurement, prison management.</p>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>↓ cost to government (taxpayer) through competition among bidders</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>Winning firm earns profit; government saves costs</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>✓ productive efficiency — firms compete on cost minimisation</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>Risk: race to the bottom on cost → quality cuts; requires quality monitoring in contracts</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>Limited — still one provider wins contract; but taxpayers benefit from cost savings</p></div>
+    </div>
+
+    <h2>Trade Liberalisation</h2>
+    <div class="def-box"><strong>Trade Liberalisation:</strong> Reducing tariffs, quotas, subsidies, and other barriers to international trade — allowing foreign firms to compete in domestic markets. Increases the number of competitors a domestic firm faces, improving contestability and disciplining domestic monopolists.</div>
+    <p>WTO agreements, bilateral free trade agreements (FTAs), and regional blocs (EU Single Market) all increase trade liberalisation. Impact: domestic firms face import competition → price competition increases → consumers benefit from lower prices and more choice; BUT domestic firms in protected industries face competitive pressure → job losses possible (trade adjustment costs).</p>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- S4: PROTECT SUPPLIERS & EMPLOYEES -->
+<!-- =============================== -->
+<div class="section-block" id="s4">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">04</span>
+    <span class="section-title">Measures to Protect Suppliers &amp; Employees</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Local Sourcing of Raw Materials and Components</h2>
+    <div class="def-box"><strong>Local Sourcing Requirements:</strong> Government procurement rules or regulations that require or incentivise firms to source inputs from local/domestic suppliers rather than importing them. Used to protect domestic supply chains and prevent exploitation of foreign suppliers.</div>
+    <p>Examples: "Buy American" provisions in US government contracts; UK government commitments to support domestic steel in public infrastructure projects; local content requirements in resource extraction industries (Nigeria, Brazil oil sector).</p>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ic-label">Price</span><p>May ↑ — domestic inputs often costlier than imports; cost passed on to consumers</p></div>
+      <div class="impact-card"><span class="ic-label">Profit</span><p>Protected domestic suppliers maintain margins; large buyers' monopsony power limited</p></div>
+      <div class="impact-card"><span class="ic-label">Efficiency</span><p>May ↓ productive efficiency if domestic suppliers are less efficient than foreign competitors</p></div>
+      <div class="impact-card"><span class="ic-label">Quality</span><p>Depends on domestic supplier quality — mixed</p></div>
+      <div class="impact-card"><span class="ic-label">Choice</span><p>↓ for buyers (restricted to local options)</p></div>
+    </div>
+
+    <h2>Employment Legislation to Protect Workers</h2>
+    <p>A range of employment laws address labour market failures caused by employer market power (monopsony), information asymmetry, and exploitation:</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Legislation</th><th>Purpose</th><th>Economic Effect</th></tr>
+      <tr><td>Minimum wage legislation</td><td>Sets a floor on wages — prevents exploitation of workers in monopsonistic or low-skill labour markets</td><td>Raises wages for lowest paid; in monopsony may increase employment; in competitive markets may reduce employment at the margin; reduces in-work poverty</td></tr>
+      <tr><td>Anti-discrimination laws (Equality Act 2010)</td><td>Prohibits wage and employment discrimination based on protected characteristics (gender, race, age, disability, etc.)</td><td>Reduces unexplained wage differentials; improves allocative efficiency (labour allocated on merit not discrimination); increases labour force participation of disadvantaged groups</td></tr>
+      <tr><td>Health and safety regulations</td><td>Minimum standards for workplace safety — reduces accidents, injuries, occupational illness</td><td>Raises production costs (compliance) but reduces externalities (workplace injury costs to NHS, lost productivity); improves worker welfare</td></tr>
+      <tr><td>Maximum working hours (Working Time Directive)</td><td>Caps hours at 48 per week (average) — prevents employer exploitation of monopsony power to extract excessive hours</td><td>May reduce output in the short run; improves worker welfare and long-run productivity (well-rested workers more productive)</td></tr>
+      <tr><td>Unfair dismissal protection</td><td>Workers cannot be dismissed without fair reason/process — reduces employer abuse of power</td><td>Raises hiring/firing costs → firms more cautious about hiring (reduces employment flexibility); protects workers from arbitrary treatment</td></tr>
+      <tr><td>Collective bargaining rights</td><td>Legal right of workers to organise and collectively negotiate — counterbalances employer monopsony/market power</td><td>Raises wages and improves conditions where employer has market power; may raise costs in competitive labour markets</td></tr>
+    </table>
+    </div>
+
+    <h2>Barriers to Entry of Foreign Firms</h2>
+    <p>Governments may restrict foreign competition to protect domestic suppliers and workers through: tariffs (tax on imports), quotas (quantity limits), subsidies to domestic firms (levelling the playing field against state-subsidised foreign competitors), product standards and regulations that effectively exclude foreign products.</p>
+    <div class="pro-con">
+      <div class="pro"><strong>✓ Benefits</strong>
+        <li>Protects domestic jobs and industries from unfair foreign competition (dumping, state subsidies)</li>
+        <li>Maintains domestic supply chain security and strategic industries</li>
+        <li>Allows infant industries to develop before facing full global competition</li>
+      </div>
+      <div class="con"><strong>✗ Costs</strong>
+        <li>Higher prices for domestic consumers (less competition)</li>
+        <li>Productive inefficiency — protected domestic firms face less pressure to cut costs</li>
+        <li>Retaliatory tariffs from trading partners → exports also restricted → net trade loss</li>
+        <li>WTO rules limit the extent of permissible protectionism</li>
+      </div>
+    </div>
+
+    <h2>Restrictions on Monopsony Power of Firms</h2>
+    <p>Direct regulation to limit buyer power in markets where a dominant buyer exploits suppliers or workers:</p>
+    <p>① <strong>Groceries Supply Code of Practice (GSCOP):</strong> Limits how large supermarkets (with 1%+ grocery market share) can treat their suppliers — banning retrospective price changes, unjustified delisting, and excessive demands. Enforced by the Groceries Code Adjudicator (GCA). ② <strong>Prompt Payment Code:</strong> Large firms must pay small suppliers within 30 days. ③ <strong>Minimum wage:</strong> Directly limits wage monopsony by setting a floor below which employer monopsony power cannot suppress wages. ④ <strong>Competition law:</strong> CMA can investigate and remedy abusive buyer power just as seller-side market power.</p>
+
+    <h2>Nationalisation</h2>
+    <div class="def-box"><strong>Nationalisation:</strong> Transfer of ownership of a private firm to the state. The reverse of privatisation. Justified when: natural monopoly makes competition impossible; strategic industries require public control; private firm fails (bank nationalisation 2008 — RBS, Lloyds); market produces insufficient public goods or merit goods; private firms exploit consumers/workers without possibility of regulation.</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Impact</th><th>Argument FOR Nationalisation</th><th>Argument AGAINST</th></tr>
+      <tr><td>Price</td><td>State can set prices below profit-maximising level → consumer welfare; cross-subsidise unprofitable services (rural post offices)</td><td>Without profit discipline, costs may rise → prices may not fall relative to regulated private monopoly</td></tr>
+      <tr><td>Profit</td><td>Any surplus reinvested in public service or returned to taxpayers</td><td>SOEs typically run at a loss → taxpayer funded → opportunity cost</td></tr>
+      <tr><td>Efficiency</td><td>In natural monopoly: avoids duplication → technically efficient. Can invest for long run without quarterly profit pressure.</td><td>No profit motive → X-inefficiency; political interference in investment decisions; overstaffing; slower innovation</td></tr>
+      <tr><td>Quality</td><td>Government can set quality targets directly; universal service obligation enforced</td><td>Bureaucratic management → slow quality improvement; no competitive pressure</td></tr>
+      <tr><td>Choice</td><td>Universal service → access for all (even in unprofitable areas)</td><td>Single provider → no consumer choice</td></tr>
+    </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- S5: LIMITS TO INTERVENTION -->
+<!-- =============================== -->
+<div class="section-block" id="s5">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">05</span>
+    <span class="section-title">Limits to Government Intervention</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Regulatory Capture</h2>
+    <div class="def-box"><strong>Regulatory Capture:</strong> When a regulator, established to act in the public interest, instead advances the commercial or political interests of the industry it is supposed to regulate. The regulator becomes too close to the firm and loses its independence. Named by Chicago School economist George Stigler.</div>
+    <p><strong>How it happens:</strong> ① Regulators rely on the firm for information (asymmetric information → firm has leverage). ② Revolving door: regulators move to well-paid jobs in the industry they once regulated → they are lenient now to preserve future career options. ③ Industry lobbying: firms invest heavily in relationships with regulators. ④ Regulatory agencies may develop an institutional interest in the survival of regulated firms (if firm fails, regulator has no purpose).</p>
+    <p><strong>Examples:</strong> US savings and loan crisis (1980s) — regulatory capture of S&L regulators enabled excessive risk-taking. UK energy regulator Ofgem criticised for allowing energy companies to earn excessive profits while consumers paid higher bills. Financial Conduct Authority (FCA) historically underpowered against major banks.</p>
+    <p><strong>Impact on effectiveness:</strong> Regulatory capture means the intervention fails to protect consumers — prices remain too high, quality too low, and market power unchallenged. The market failure persists despite the existence of a regulator.</p>
+
+    <h2>Asymmetric Information / Information Gaps</h2>
+    <div class="def-box"><strong>Asymmetric Information:</strong> The regulated firm knows far more about its own costs, technology, and performance than the regulator. This information advantage allows the firm to manipulate the regulatory process in its favour.</div>
+    <p><strong>Consequences for regulation:</strong> ① Setting the X factor (price cap): regulator cannot accurately assess what efficiency improvements are achievable — firm lobbies for a low X, allowing it to earn excess profits. ② Setting quality standards: firm knows whether it is meeting standards before the regulator discovers violations. ③ Rate of return regulation: firm has incentive to overstate its capital base to increase the regulated return (Averch-Johnson effect). ④ Information gaps mean regulatory decisions are based on incomplete data — interventions may be poorly targeted or ineffective.</p>
+    <p><strong>Example:</strong> UK water companies repeatedly reported regulatory compliance while concealing sewage dumping — asymmetric information allowed systematic evasion of environmental regulations for years before public disclosure.</p>
+
+    <h2>Inadequate Resources</h2>
+    <p>Regulators may lack the financial resources, staffing, legal powers, and technical expertise to effectively monitor large, complex, global firms:</p>
+    <p>① <strong>Budget constraints:</strong> Government spending cuts reduce regulator headcount and investigative capacity. The CMA's budget is small relative to the legal budgets of major corporations it investigates. ② <strong>Technical expertise gap:</strong> Digital and AI markets are so technically complex that regulators lack the expertise to assess competitive harm — companies like Google, Amazon, and Meta operate in markets regulators struggle to understand. ③ <strong>Time lag:</strong> Competition investigations take years — by the time action is taken, the market has already changed (e.g. Facebook's acquisition of Instagram was not blocked; by the time its anti-competitive implications were clear, the social media landscape had consolidated).</p>
+
+    <h2>Lack of Regulatory Power</h2>
+    <p>Even where regulators have the mandate to intervene, they may lack the legal teeth to enforce decisions effectively:</p>
+    <p>① <strong>Multinational firms:</strong> Global companies can shift operations, profits, and activities across jurisdictions — a national regulator has no power over foreign subsidiaries. Big Tech regulatory challenge: EU has stronger digital market powers (DMA, DSA) than UK or US. ② <strong>Weak sanction regime:</strong> Fines that are too small relative to the profits of anti-competitive behaviour don't deter firms — the expected cost of violation is below the expected benefit. ③ <strong>Legal challenges:</strong> Large firms use judicial review and appeals processes to delay and weaken regulatory decisions — regulators face years of litigation before decisions take effect. ④ <strong>Political pressure:</strong> Governments may direct regulators to ease enforcement on industries seen as strategically important — compromising independence.</p>
+
+    <div class="exam-tip">The four limits to intervention are best remembered as: RAIL — Regulatory capture, Asymmetric information, Inadequate resources, Lack of power. In evaluation questions, always use at least two of these to argue that government intervention may fail to correct the market failure — this prevents oversimplified "intervention always works" conclusions.</div>
+
+    <h3>Government Failure vs Market Failure</h3>
+    <div class="def-box"><strong>Government Failure:</strong> When government intervention makes matters worse — creating inefficiencies, unintended consequences, or new distortions that exceed the market failure it aimed to correct.</div>
+    <p>Government failure can arise from: regulatory capture, information gaps, unintended consequences (price controls → shortages; heavy employment regulation → informal economy growth), political short-termism (policies designed around election cycles rather than long-run economic efficiency), and bureaucratic inefficiency in SOEs.</p>
+    <p>The case against intervention rests on government failure: even when markets fail, government intervention may not make things better if the regulator is captured, lacks information, or creates new distortions. The comparison should be between an imperfect market and an imperfect government — neither is ideal.</p>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- S6: LABOUR MARKET INTERVENTION -->
+<!-- =============================== -->
+<div class="section-block" id="s6">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">06</span>
+    <span class="section-title">Government Intervention in Labour Markets</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>The Case for Labour Market Intervention</h2>
+    <p>Labour markets fail for several reasons that justify government intervention: ① Monopsony employer power → wages below competitive level. ② Discrimination → labour allocated inefficiently (workers paid below MRP based on characteristics unrelated to productivity). ③ Immobility (geographical and occupational) → structural unemployment persists. ④ Under-investment in training → positive externality from training not captured by private market → underprovision. ⑤ Exploitation of vulnerable workers → no minimum standards → poverty wages, unsafe conditions.</p>
+
+    <h2>Maximum Wage Controls</h2>
+    <div class="def-box"><strong>Maximum Wage (Wage Ceiling):</strong> A legal upper limit on wages — set BELOW the market equilibrium wage. Creates a labour shortage (quantity demanded > quantity supplied at the ceiling wage). Rarely used in practice for general wages — but analogous concepts include public sector pay caps and executive pay restrictions.</div>
+    <div class="formula">Effect of maximum wage set below W*:
+Wage ceiling W<sub>max</sub> &lt; W* → firms want to hire MORE workers (Qd > Q*) → workers want to supply FEWER hours/workers (Qs &lt; Q*) → labour SHORTAGE
+<span>// Note: opposite of minimum wage — creates shortage not surplus</span></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Intended Effect</th><th>Unintended Consequences / Evaluation</th></tr>
+      <tr><td>Reduce executive pay inequality; redistribute income from high earners to shareholders/workers; contain inflationary wage pressures in public sector</td><td>Labour shortage in capped sector → skill drain to uncapped sectors or other countries. May reduce work incentives for high earners. Hard to enforce — bonuses, benefits in kind, deferred pay packages circumvent cash caps. Evidence: UK public sector pay cap (2010-2018) → recruitment and retention crisis in NHS and schools</td></tr>
+    </table>
+    </div>
+
+    <h2>Minimum Wage Controls</h2>
+    <div class="def-box"><strong>Minimum Wage (Wage Floor):</strong> A legal lower limit on wages — set ABOVE the market equilibrium wage in the targeted segment. In competitive markets: creates unemployment (quantity supplied > quantity demanded at the floor wage). In monopsony: can increase both wages AND employment by correcting employer market power.</div>
+    <div class="formula">Competitive market: W<sub>min</sub> &gt; W* → Qs &gt; Qd → labour SURPLUS (unemployment = Qs − Qd)
+Monopsony: W<sub>min</sub> corrects wage suppression → wages rise AND employment rises (up to competitive equilibrium)
+<span>// UK National Living Wage (25+): £11.44/hr (2024). National Minimum Wage (21-24): £11.44/hr</span></div>
+
+    <h3>Evaluation of Minimum Wage</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Dimension</th><th>Arguments FOR Minimum Wage</th><th>Arguments AGAINST / Evaluation</th></tr>
+      <tr><td>Employment</td><td>In monopsony: wages AND employment rise. Card & Krueger (1994): empirical evidence shows minimal employment loss from minimum wage rises in US fast food sector.</td><td>In competitive markets: standard model predicts unemployment. Automation risk: minimum wage accelerates capital-labour substitution in long run (self-checkouts, robots).</td></tr>
+      <tr><td>Poverty reduction</td><td>Raises income of lowest-paid workers → reduces in-work poverty → less reliance on tax credits and benefits → saves government spending.</td><td>Benefits may go to secondary earners in households not in poverty (not well-targeted). Benefit-in-kind substitution: employers may cut non-wage benefits to offset cost.</td></tr>
+      <tr><td>Efficiency</td><td>Efficiency wage effect: higher wages → lower turnover, higher effort, lower absenteeism → productivity rises → partially self-financing for firms.</td><td>Raises costs for small businesses with thin margins → some closures or reduced hiring → allocative inefficiency.</td></tr>
+      <tr><td>Equality</td><td>Reduces wage inequality (especially gender pay gap — women overrepresented in minimum wage work).</td><td>Regional variation: £11.44 may be appropriate in London but is very high relative to average wages in lower-cost regions → greater unemployment risk in lagging regions.</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">The monopsony vs competitive market distinction is the most important evaluative split for minimum wage questions. Always ask: "What is the labour market structure in this sector?" In monopsonistic sectors (retail, hospitality, social care), minimum wage is likely beneficial. In competitive labour markets, the standard trade-off applies.</div>
+
+    <h2>Direct Taxes: National Insurance and Corporation Tax</h2>
+    <h3>National Insurance Contributions (NICs)</h3>
+    <div class="def-box"><strong>Employer NICs:</strong> A tax on employment paid by employers — adds to the cost of hiring a worker above the wage paid to the employee. Acts as a tax wedge between the wage the employer pays and the take-home pay the worker receives.</div>
+    <div class="formula">Labour cost to employer = Wage + Employer NICs
+<span>// Employer NICs (2024): 13.8% of earnings above £9,100/year</span>
+<span>// Effect: shifts effective labour supply curve left → raises employer cost → reduces employment in competitive markets</span>
+<span>// Worker NICs (employee side): reduces take-home pay → reduces labour supply incentive</span></div>
+    <p><strong>Impact on labour market:</strong> Employer NICs raise the cost of labour → reduce the quantity of labour demanded (movement along DL, or leftward DL shift in long run as firms substitute capital). Worker NICs reduce net wages → depending on income vs substitution effect, may reduce or increase labour supply. Both sides of NICs create a tax wedge → "deadweight loss" in the labour market — fewer transactions (jobs) than without the tax.</p>
+
+    <h3>Corporation Tax</h3>
+    <p>Corporation tax on business profits indirectly affects labour markets: ① Higher corporation tax → lower post-tax profit → reduces incentive to invest → less capital investment → slower productivity growth → slower wage growth in long run. ② Corporation tax affects FDI decisions — high corporation tax may deter foreign firms from locating in the UK → fewer jobs created. ③ UK rate: 25% for profits above £250,000 (2023); small profits rate 19%. ④ Tax competition between countries pressures governments to reduce corporation tax rates to attract investment (race to the bottom).</p>
+
+    <h2>Measures to Reduce Geographical and Occupational Immobility</h2>
+    <p>Covered in detail in Chapter 4. Summary of key policy tools:</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Policy</th><th>Type of Immobility Addressed</th><th>Mechanism</th><th>Limitation</th></tr>
+      <tr><td>Skills Bootcamps / retraining funding</td><td>Occupational</td><td>Funded short courses in digital, green, and technical skills — reducing cost barrier to retraining</td><td>Effective only if vacancies exist in target occupations; older workers may not benefit</td></tr>
+      <tr><td>Apprenticeships levy</td><td>Occupational</td><td>Funds employer-based training for new occupational entrants</td><td>Large firms dominate levy-funded apprenticeships; SMEs under-use the system</td></tr>
+      <tr><td>Regional enterprise zones</td><td>Geographical (indirect)</td><td>Bring jobs to workers rather than moving workers to jobs — business rate relief and planning deregulation attract firms to lagging regions</td><td>Displacement effect: may simply move jobs from non-enterprise zone areas, not create new ones</td></tr>
+      <tr><td>Affordable housing / Help to Buy</td><td>Geographical</td><td>Reduces housing cost barrier to moving to high-demand regions</td><td>Help to Buy inflated house prices; supply-side solutions (building more homes) more effective but slow</td></tr>
+      <tr><td>Transport investment (HS2, NPR)</td><td>Geographical</td><td>Reduces effective distance between regions → expands commuting range → workers access more jobs without relocating</td><td>Extremely costly and time-delayed; HS2 truncated to Birmingham only in 2023 — reduced benefit</td></tr>
+      <tr><td>Job information services</td><td>Both</td><td>Corrects information failure — workers learn of vacancies in other regions and occupations</td><td>Cannot address underlying skills or cost-of-living barriers; information alone insufficient</td></tr>
+    </table>
+    </div>
+
+    <h2>Measures to Reduce Discrimination and Exploitation</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Measure</th><th>How it Works</th><th>Evaluation</th></tr>
+      <tr><td>Equality Act 2010 (UK)</td><td>Makes it illegal to discriminate in hiring, pay, or promotion based on 9 protected characteristics (gender, race, age, disability, etc.)</td><td>Reduced formal discrimination significantly but unexplained gender and ethnicity pay gaps persist — structural and unconscious bias not fully addressed by law alone</td></tr>
+      <tr><td>Gender Pay Gap Reporting</td><td>Firms with 250+ employees must publish mean and median gender pay gaps annually — transparency creates reputational pressure to close gaps</td><td>Raised awareness but reporting focuses on representation in high-pay jobs, not direct pay discrimination; many firms show persistent gaps</td></tr>
+      <tr><td>Living Wage (Real Living Wage)</td><td>Voluntary accreditation for employers paying the independently calculated real living wage (above National Living Wage) — addresses exploitation of lowest earners</td><td>Voluntary → only adopted by socially-conscious employers; does not reach most exploited workers in sectors with weakest corporate governance</td></tr>
+      <tr><td>Modern Slavery Act 2015</td><td>Requires large firms to publish annual statements on steps taken to prevent modern slavery in supply chains — combats extreme labour exploitation</td><td>Compliance is superficial for many firms; enforcement limited; supply chain transparency remains inadequate in global supply chains</td></tr>
+      <tr><td>Zero-hours contract regulation</td><td>Proposals to limit exploitative use of zero-hours contracts — give workers rights to guaranteed hours after 12 weeks of regular work</td><td>Flexible contracts benefit some workers who want flexibility; blanket restrictions may reduce employment of marginalised groups (students, carers)</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">For any labour market intervention question, always consider: (1) Does the labour market have monopsony characteristics? (2) Is the intervention correcting a genuine market failure or creating a new distortion? (3) Who benefits and who loses in the short vs long run? (4) Are there unintended consequences (informal economy, emigration, automation)?</div>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- PAST PAPER QUESTIONS -->
+<!-- =============================== -->
+<div class="section-block" id="pp">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">PP</span>
+    <span class="section-title">Past Paper Questions &amp; Model Answers</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1.5rem;">Try answering before revealing the model answer. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain what is meant by regulatory capture and why it limits the effectiveness of government intervention.</span>
+        <span class="tag tag-yr">Jun 2022</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p>Regulatory capture (Stigler) occurs when a regulator, established to act in the public interest and protect consumers from the abuse of monopoly power, instead comes to advance the commercial interests of the industry it regulates. This may happen because the regulator relies on the firm for technical information (asymmetric information giving the firm leverage), because regulatory staff move between the regulator and the regulated firm (the revolving door), or because of extensive industry lobbying. The regulator loses its independence and begins to make decisions that favour the firm over consumers — allowing excessive prices, failing to enforce quality standards, or blocking new entrants. As a result, the market failure the regulator was created to correct (monopoly pricing, quality deficiency) persists, making government intervention ineffective or counterproductive.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark: definition (regulator acts in firm's interest not public interest); 1 mark: mechanism (revolving door/lobbying/asymmetric information); 1 mark: consequence (market failure persists); 1 mark: explicit link to limiting effectiveness (intervention fails to correct monopoly/market failure).</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain TWO measures a government might use to promote competition in a market dominated by a single firm.</span>
+        <span class="tag tag-yr">Jun 2021</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Measure 1 — Deregulation:</strong> Deregulation involves removing or reducing government-imposed rules, licences, and legal barriers that restrict entry into a market. By lowering the costs and obstacles of entering a market, deregulation increases the contestability of the market — even if few new firms actually enter, the threat of potential entry forces the incumbent to behave competitively (lowering prices toward average cost, improving quality, reducing X-inefficiency). For example, deregulation of the UK energy market in the 1990s allowed new suppliers to enter and compete with British Gas's dominant position, reducing prices for consumers and expanding choice from one to over 70 suppliers at the market's most competitive point.</p>
+          <p><strong>Measure 2 — Tax incentives and grants for small businesses and FDI:</strong> The government can offer tax reliefs (e.g. reduced corporation tax for SMEs, R&D tax credits) or direct grants to encourage new firms to enter markets where a dominant firm has high market share. By reducing the cost of entry and operation for potential competitors, these policies shift the balance in favour of new entrants against established incumbents who benefit from economies of scale. Additionally, attracting FDI brings foreign firms with their own capital, technology, and expertise into domestic markets — immediately increasing the number of competitors without requiring domestic firms to grow. Both approaches increase the number of firms in the market, reducing concentration ratios and the incumbent's pricing power.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 4 marks per measure: 1 mark identifying; 2 marks explaining mechanism linking measure to increased competition; 1 mark developed application or example. Must show HOW the measure promotes competition — not just describe what it is.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Using a diagram, explain the effect of a minimum wage set above the competitive equilibrium in a competitive labour market.</span>
+        <span class="tag tag-yr">Jan 2020</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Diagram:</strong> Draw a standard competitive labour market with downward-sloping DL and upward-sloping SL intersecting at equilibrium wage W* and employment L*. Draw a horizontal line above W* labelled W<sub>min</sub> (minimum wage). At W<sub>min</sub>: quantity of labour demanded falls to L<sub>D</sub> (movement left along DL — fewer workers hired at higher wage); quantity of labour supplied rises to L<sub>S</sub> (movement right along SL — more workers want to work at higher wage). The gap L<sub>S</sub> − L<sub>D</sub> represents the unemployment created by the minimum wage.</p>
+          <p><strong>Explanation:</strong> The minimum wage acts as a price floor above the equilibrium. Since W<sub>min</sub> > W*, employers demand less labour (L<sub>D</sub> < L*) because the cost of each worker has risen above the market-clearing level. Simultaneously, more workers are willing to work at the higher wage (L<sub>S</sub> > L*). The resulting excess supply of labour (L<sub>S</sub> − L<sub>D</sub>) is unemployment — workers who want to work at W<sub>min</sub> but cannot find employment because firms only demand L<sub>D</sub> workers.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> Up to 2 marks for correct, labelled diagram (DL, SL, W*, W<sub>min</sub> above equilibrium, L<sub>D</sub> and L<sub>S</sub> marked). 1 mark: DL falls, SL rises at W<sub>min</sub>. 1 mark: unemployment = L<sub>S</sub> − L<sub>D</sub> explained. Must include diagram for full marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain the costs and benefits of privatisation to consumers.</span>
+        <span class="tag tag-yr">Jun 2019</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Benefits to consumers:</strong> Privatisation introduces or strengthens profit incentives that state-owned enterprises lack. Private firms facing competitive pressure (or the threat of competition post-privatisation) have strong incentives to cut costs and pass savings to consumers through lower prices. For example, BT's privatisation in 1984 was accompanied by liberalisation of the telecoms market — long-distance call prices fell dramatically as new entrants (Mercury, later others) competed. Additionally, private firms invest in service quality and innovation to retain customers — driven by the profit motive rather than political targets. Shareholders and capital markets provide external discipline that forces management to improve efficiency.</p>
+          <p><strong>Costs to consumers:</strong> If a firm is privatised as a monopoly without simultaneous introduction of competition (as occurred with water companies, which remain regional monopolies), consumers face a private profit-maximising monopolist instead of a welfare-maximising state enterprise. In this case, prices may rise and quality may not improve — the profit motive works against consumers rather than for them. UK water privatisation is frequently cited: consumers have faced above-inflation price rises, water companies have paid large dividends while underinvesting in infrastructure (sewage dumping scandals), and there is no consumer choice. Regulation (Ofwat) is intended to mitigate this but faces the limits of regulatory capture and asymmetric information.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 4 marks benefits: 2 marks on mechanism (profit motive → cost reduction → lower prices); 2 marks on competition aspect with example. 4 marks costs: 2 marks on private monopoly problem (no competition → price rises); 2 marks on UK water/rail evidence. Must focus specifically on consumers, not general firms or government.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain how asymmetric information limits the effectiveness of price cap regulation.</span>
+        <span class="tag tag-yr">Jan 2022</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p>Price cap regulation (RPI − X) requires the regulator to set an appropriate X factor — the required annual efficiency improvement the firm must achieve. To set X correctly, the regulator needs accurate information about the firm's true cost structure, achievable efficiency gains, and investment needs. However, the regulated firm has far better information about its own operations than the regulator (asymmetric information). The firm therefore has an incentive to present inflated cost estimates and pessimistic efficiency forecasts to the regulator during the periodic review — making the achievable X appear small. If the regulator accepts this information, it sets a low X, allowing the firm to achieve efficiency gains well above X and earn excess supernormal profit — more than a fair competitive return. Consumers pay higher prices than necessary. The regulator cannot easily verify the firm's claims, giving the regulated monopolist ongoing information leverage that undermines the effectiveness of the price cap.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark: explain asymmetric information in this context (firm knows more than regulator). 1 mark: firm exploits this to lobby for low X. 1 mark: low X → firm earns excess profit → prices higher than necessary. 1 mark: regulator cannot verify → limitation persists.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain the effects of employer National Insurance Contributions (NICs) on the labour market.</span>
+        <span class="tag tag-yr">Jun 2023</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Effect on labour demand:</strong> Employer NICs are a direct tax on employment — they add to the total cost of hiring a worker above the wage agreed with the employee. At each wage level, the employer must now pay the wage plus 13.8% NICs on earnings above the threshold. This raises the effective cost of labour, making each worker more expensive. Firms therefore demand less labour — the demand for labour curve shifts left (or alternatively, the effective labour supply curve from the employer's perspective shifts left). In a competitive labour market, this reduces employment and may reduce wages (if workers bear some of the incidence of the tax through lower wages) or profits (if firms absorb the cost). Either way, there is a deadweight loss — fewer jobs are created than in the absence of NICs.</p>
+          <p><strong>Effect on small businesses and low-wage sectors:</strong> NICs are proportionally more burdensome for labour-intensive industries with thin margins (hospitality, retail, social care) — where labour costs are already the dominant cost and profits are modest. For these firms, NICs may tip marginal workers into unprofitability → reduced hiring of entry-level or part-time workers → employment effects concentrated in the most vulnerable groups. The April 2025 increase in employer NICs (from 13.8% to 15% with threshold reduction) raised significant concern from business groups representing exactly these sectors.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 4 marks: tax wedge explanation (cost of labour rises above wage), demand curve shift mechanism, employment falls, deadweight loss concept. 4 marks: sectoral differentiation (labour-intensive vs capital-intensive), incidence question (who bears the tax — workers or firms), real-world UK NIC context.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- 20-MARK QUESTIONS -->
+<!-- =============================== -->
+<div class="section-block" id="twenty">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">20M</span>
+    <span class="section-title">Top 10 Most Common 20-Mark Questions</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted);font-size:0.84rem;margin-bottom:2rem;">Full essay plans with key arguments, counterarguments, and evaluative conclusions for Band 4 marks. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q1. "Privatisation always improves economic efficiency." Evaluate this view.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Arguments FOR (privatisation improves efficiency):</strong> Private ownership creates profit incentive → managers face pressure from shareholders and capital markets to minimise costs and maximise returns → productive efficiency improves. X-inefficiency reduced — competitive pressure and threat of takeover disciplines management. Private firms can access capital markets without political constraint → invest more efficiently. Evidence: UK BT privatisation → cost reductions and innovation in telecoms; British Airways privatisation → productivity rose, costs fell. Price cap regulation (RPI−X) incentivises ongoing efficiency improvements.</p>
+          <p><strong>Arguments AGAINST (privatisation doesn't always improve efficiency):</strong> ① Natural monopoly: privatising a natural monopoly (water, rail track) replaces a public monopoly with a private one — same market structure, different owner. Without competition, the profit motive drives up prices and restricts output → allocative inefficiency worsens. ② Short-termism: private shareholders pressure for quarterly dividend payments → underinvestment in long-run maintenance and infrastructure → dynamic inefficiency. UK rail and water: decades of under-investment in infrastructure despite privatisation. ③ Regulatory failure: if the regulator is captured or lacks information, privatisation without effective regulation fails to improve outcomes. ④ X-inefficiency may persist: if the privatised firm retains monopoly power with no competitive threat, management slack and high costs can continue under private ownership. ⑤ Universal service obligation: SOEs can cross-subsidise unprofitable but socially necessary services (rural postal delivery, remote rail routes) — private firm will exit if unprofitable → consumer welfare loss in underserved areas.</p>
+          <p><strong>Evaluation — when does privatisation improve efficiency?</strong> Productive efficiency improves most when: (a) the market is competitive or contestable post-privatisation; (b) regulation is effective (price cap with correct X); (c) the industry is not a natural monopoly. Allocative efficiency improves when: competition is introduced alongside privatisation. Dynamic efficiency may worsen if short-termism dominates investment decisions.</p>
+          <p><strong>Conclusion:</strong> Privatisation improves productive efficiency in competitive or contestable markets where private ownership and capital market pressure reduce X-inefficiency and drive cost reduction. It does not automatically improve allocative efficiency — particularly in natural monopoly sectors where competition cannot be introduced. The word "always" is clearly too strong — privatisation of UK water and rail infrastructure has produced outcomes widely regarded as worse than many continental European state-owned equivalents. The success of privatisation is contingent on: the nature of the industry (natural monopoly or not), the quality of accompanying regulation, and the degree of competition introduced alongside the ownership change.</p>
+        </div>
+        <div class="mark-scheme"><strong>Key evaluation:</strong> Distinguish productive efficiency (may improve with private ownership) from allocative efficiency (depends on competition). Natural monopoly argument is the most powerful counter-case. UK water sector evidence is essential.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q2. Evaluate the effectiveness of price cap regulation in controlling monopoly power.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>How price cap (RPI−X) works and its advantages:</strong> Sets a maximum price rise below inflation — forces real price reductions. Incentive-compatible: firm keeps savings if it achieves efficiency above X → productivity is rewarded. Dynamic incentive: firm not guaranteed a specific return → must continuously improve. Flexible: X reviewed periodically (every 5 years typically) to reset as technology and costs change. Evidence: UK telecoms prices fell dramatically post-1984 under Oftel/Ofcom price regulation; energy standing charges regulated under Ofgem price cap.</p>
+          <p><strong>Limitations of price cap regulation:</strong> ① Asymmetric information: setting X correctly requires full knowledge of achievable efficiency improvements — regulator must rely on the firm's own data → firm has incentive to understate efficiency potential → X set too low → firm earns excess profit. ② Regulatory capture: Ofwat's failure to prevent water company dividend extraction and sewage dumping; Ofgem's delayed response to energy company windfall profits → prices not effectively controlled. ③ Quality trade-off: capping price without quality regulation → firm cuts costs by reducing quality and maintenance → consumers pay lower prices but receive worse service. ④ Investment underincentive: if price cap is set very tightly, firm cannot earn adequate return → underinvestment in infrastructure → long-run inefficiency (UK water mains leakage; rail track underinvestment under Railtrack before re-nationalisation). ⑤ X factor requires constant updating: technology and costs change; reviewing X every 5 years creates regulatory uncertainty and manipulation incentives at each review.</p>
+          <p><strong>Comparison with alternatives:</strong> Rate of return regulation: no efficiency incentive (Averch-Johnson over-investment in capital). Nationalisation: no profit motive → X-inefficiency likely but investment decisions can be made on long-run social criteria. Competition/deregulation: avoids need for price regulation entirely — the most effective solution where feasible.</p>
+          <p><strong>Conclusion:</strong> Price cap regulation is more effective than rate of return regulation in providing efficiency incentives — the RPI−X formula creates genuine cost-reduction incentives. However, its effectiveness is severely limited by asymmetric information (enabling X-manipulation), regulatory capture (enabling profit extraction), and quality deterioration if not supplemented by quality targets. The UK experience with water and energy suggests price cap regulation alone is insufficient — it requires complementary quality regulation, transparent reporting, and a well-resourced, genuinely independent regulator to be effective.</p>
+        </div>
+        <div class="mark-scheme"><strong>UK water sector</strong> is the strongest contemporary example of price cap failure. Compare RPI−X to rate of return — show you know both types of regulation. Regulatory capture and asymmetric information are the two key limits.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q3. Evaluate the costs and benefits of a national minimum wage for the UK economy.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Benefits:</strong> ① Reduces in-work poverty — 2+ million workers on minimum wage; rising NLW has been the most significant policy for reducing low pay inequality in the UK since 1999. ② In monopsonistic labour markets (retail, hospitality, social care) — raises wages and employment simultaneously by correcting employer market power. ③ Efficiency wage effect — higher wages reduce turnover and absenteeism, raise effort and morale → productivity rises → firms partially self-finance the cost. ④ Reduces reliance on in-work tax credits — government saves on transfer payments as low-paid workers earn more. ⑤ Increases aggregate demand through higher consumption by lower-income workers (higher marginal propensity to consume).</p>
+          <p><strong>Costs and risks:</strong> ① Unemployment risk in competitive sectors — standard model predicts employment falls when wage set above market clearing. Small businesses in competitive markets may reduce hours, hiring, or close. ② Automation acceleration — sustained minimum wage rises incentivise capital-labour substitution (self-checkouts, automated warehouses) → long-run employment falls even if short-run effect is small. ③ Regional variation: NLW set nationally but labour market conditions vary enormously — £11.44/hr may have little effect in London but significantly exceeds market wages in rural areas → greater unemployment risk in lagging regions. ④ Inflation: minimum wage increases feed into price inflation (firms pass on higher labour costs) → erodes real wage gains for all workers. ⑤ Non-wage benefit reduction: employers may cut overtime pay, non-contractual bonuses, or benefits to offset NLW cost → workers no better off in net terms.</p>
+          <p><strong>Evaluation — UK evidence:</strong> Card and Krueger (1994) and subsequent UK studies (Low Pay Commission annual reviews) consistently find minimal disemployment effects from minimum wage rises in the UK. The LPC's evidence-based approach has set NLW at levels that raise pay without causing significant unemployment. The UK minimum wage is widely regarded as a policy success — the challenge now is ensuring enforcement (wage theft, non-compliance) and addressing the regional differential problem.</p>
+          <p><strong>Conclusion:</strong> The national minimum wage has broadly delivered net economic benefits in the UK — raising wages for the lowest paid without causing the significant unemployment predicted by the competitive labour market model. This is consistent with widespread monopsony in low-wage sectors, efficiency wage effects, and effective LPC calibration of NLW increases. The risks of automation and regional variation are real but manageable if the NLW continues to be set by an independent, evidence-based body rather than through political bidding. The long-run automation risk is the most significant unresolved concern.</p>
+        </div>
+        <div class="mark-scheme"><strong>UK empirical evidence</strong> (Low Pay Commission, Card & Krueger) is essential. Monopsony vs competitive market distinction. Regional variation as the strongest evaluation point against a uniform national rate.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q4. "Government intervention in product markets always leads to government failure." Evaluate this view.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Case that intervention leads to government failure:</strong> ① Regulatory capture (Stigler): regulators serve regulated firms → market failure persists despite intervention. ② Asymmetric information: regulators make poor decisions because they lack the information firms have → X set wrong, prices not effectively controlled. ③ Unintended consequences: price caps → underinvestment; minimum wages → automation; deregulation → financial crises; privatisation without competition → private monopoly. ④ Political short-termism: government intervention shaped by electoral considerations → decisions not economically optimal. ⑤ Inadequate resources: regulators outgunned by large firms' legal teams and lobbying → enforcement fails.</p>
+          <p><strong>Case against (intervention can succeed):</strong> ① UK competition regulation: CMA successfully blocks anti-competitive mergers (e.g. Sainsbury's/Asda blocked 2019; Meta/Giphy forced divestiture 2022) → market failure corrected. ② Minimum wage in UK: strong empirical evidence of success in raising wages without significant unemployment — genuine market failure (monopsony) corrected. ③ EU pharmaceutical regulation: drug approval standards protect consumers from unsafe products — effective quality regulation where asymmetric information is greatest. ④ Financial regulation post-2008: Basel III capital requirements, stress testing, and ring-fencing have improved bank stability — learning from regulatory failure and rebuilding. ⑤ Competition law enforcement: EU fined Google €8bn+ over anti-competitive practices — large tech firms now facing genuine regulatory challenge through DMA/DSA.</p>
+          <p><strong>Evaluation — when does government failure occur?</strong> Government failure is most likely when: the regulated industry is technically complex (digital, financial); the regulator is underfunded; the industry has strong lobbying power; the regulated firm is multinational. Government intervention is most effective when: the market failure is well-defined and measurable; the regulator is independent and well-resourced; the intervention corrects a specific, verifiable failure (minimum wage in monopsony, merger blocking, quality standards).</p>
+          <p><strong>Conclusion:</strong> Government intervention does not always lead to government failure — the statement overstates the case. Intervention frequently corrects market failures effectively, especially in well-defined, measurable markets with independent, well-resourced regulators. However, the risks of government failure (capture, information gaps, unintended consequences) are real and significant, particularly in complex digital and financial markets. The appropriate conclusion is that intervention requires careful design and ongoing evaluation — not that it should be abandoned, but that it must be subject to the same scrutiny as market outcomes. The comparison is between an imperfect market and an imperfect regulator: neither is perfect.</p>
+        </div>
+        <div class="mark-scheme"><strong>The "always" qualifier</strong> is the evaluative trigger — use specific examples of successful intervention (minimum wage, CMA merger blocking, EU competition enforcement) to disprove it. RAIL framework for government failure limits.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q5. Evaluate the view that deregulation is the most effective way to promote competition.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Case for deregulation:</strong> Removes government-imposed entry barriers → increases contestability → threatens incumbents with hit-and-run competition → price and profit fall toward competitive level without need for ongoing regulatory intervention. EU airline deregulation (1990s): fares fell dramatically as low-cost carriers (Ryanair, easyJet) entered previously protected routes. UK energy market deregulation: created dozens of competing suppliers. Self-regulating: once barriers are removed, market forces maintain competition without ongoing government costs. Reduces regulatory capture risk — no regulator needed. Consistent with Baumol's contestability theory: free markets with low sunk costs deliver competitive outcomes regardless of structure.</p>
+          <p><strong>Limitations of deregulation:</strong> ① Natural monopolies cannot be made competitive by deregulation alone — the economics of infrastructure (high fixed costs, network effects) naturally tend toward monopoly regardless of legal barriers. ② Sunk costs remain even after legal barriers are removed — high sunk cost industries are not meaningfully contestable. ③ Deregulation of financial services (Big Bang 1986, US Glass-Steagall repeal 1999) contributed to the 2008 financial crisis — some regulation exists for good reason. ④ Incumbent strategic responses: after deregulation, incumbents may use predatory pricing, exclusive contracts, or heavy advertising to prevent actual entry — market structure becomes concentrated again. ⑤ Consumer protection: deregulation may remove safety, quality, and information standards that protect consumers.</p>
+          <p><strong>Comparison with other competition-promoting measures:</strong> CMA merger control: directly prevents market concentration. Trade liberalisation: brings foreign competition without needing domestic deregulation. Grants/tax incentives for SMEs: address the financial barriers to entry that remain after legal barriers are removed. Each is more effective in specific contexts — there is no universally superior approach.</p>
+          <p><strong>Conclusion:</strong> Deregulation is an effective way to promote competition in markets where the primary barrier to entry is legal/regulatory and where sunk costs are genuinely low — it increases contestability efficiently and without ongoing regulatory overhead. It is less effective or potentially harmful in natural monopoly industries, high-sunk-cost markets, or sectors where safety and consumer protection regulations are the principal barrier. The "most effective" claim is too strong — context determines which competition-promoting measure is optimal. Often the best approach combines deregulation (removing unnecessary legal barriers) with residual regulation (protecting consumers and maintaining quality standards).</p>
+        </div>
+        <div class="mark-scheme"><strong>EU airline deregulation</strong> vs financial crisis from deregulation — these two contrasting examples are decisive. Contestability theory (Baumol) frames the theoretical case; natural monopoly limits it.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q6. Evaluate the costs and benefits of nationalisation as a form of government intervention in product markets.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Benefits of nationalisation:</strong> ① Natural monopoly: state ownership of infrastructure networks avoids both the deadweight welfare loss of private monopoly AND the duplication waste of trying to introduce competition. A single publicly-owned electricity grid/water network/railway is more efficient than duplicating infrastructure. ② Long-run investment: SOEs not subject to quarterly shareholder pressure → can invest in long-term infrastructure maintenance and modernisation (e.g. Network Rail investment in rail track; TfL's long-run transport planning). ③ Price at or near MC/AC — government can set prices to reflect social welfare rather than profit maximisation → lower prices, higher output. ④ Universal service: government can cross-subsidise unprofitable but socially necessary services (rural rail routes, postal service in remote areas). ⑤ External shocks: during crises (2008 bank failures, COVID pandemic), nationalisation provided financial stability and service continuity that private firms couldn't or wouldn't provide.</p>
+          <p><strong>Costs of nationalisation:</strong> ① X-inefficiency: without profit motive and competitive pressure, management lacks incentive to minimise costs — overstaffing, slow adoption of technology, bureaucratic inertia. ② Political interference: investment and pricing decisions made for electoral reasons rather than economic efficiency — cross-subsidy of inefficient services for political reasons. ③ Taxpayer risk: SOE losses funded by taxpayers — "socialising" losses while government bears fiscal risk. ④ Opportunity cost: capital tied up in nationalised industries could be deployed in other public priorities. ⑤ Innovation deficit: without competitive pressure and profit rewards, SOEs innovate less — dynamic inefficiency. UK: nationalised British Steel, British Leyland became bywords for inefficiency in the 1970s.</p>
+          <p><strong>Evaluation:</strong> Nationalisation most justified for natural monopoly infrastructure (water networks, electricity transmission, rail track) — where private ownership creates monopoly exploitation without competitive discipline. Least justified for industries where competition is feasible (manufacturing, retail, services) — where market forces deliver efficiency that nationalisation would destroy. The empirical record is mixed: successful models (German Deutsche Bahn, French EDF) and failed models (British Leyland, pre-reform British Rail) coexist. Institutional quality — management, governance, regulatory oversight — matters more than ownership structure alone.</p>
+          <p><strong>Conclusion:</strong> Nationalisation can be welfare-improving in specific contexts (natural monopolies, financial crises, strategic industries) but is not a universally superior alternative to private ownership. Its costs (X-inefficiency, political distortion, fiscal risk) are significant and well-documented. The optimal ownership structure is industry-specific: natural monopoly infrastructure benefits from public ownership with commercial management; competitive industries are better served by private ownership with effective regulation. The strongest case for nationalisation in contemporary UK is the water sector, where private monopolies have demonstrably failed consumers and the environment.</p>
+        </div>
+        <div class="mark-scheme"><strong>UK water sector</strong> as the strongest contemporary case FOR nationalisation. British Leyland/British Steel 1970s as historical case AGAINST. Network Rail (public ownership of rail infrastructure) as a successful example of partial nationalisation.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q7. Evaluate the extent to which employment legislation effectively protects workers from exploitation.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>How employment legislation protects workers:</strong> Minimum wage prevents wage exploitation in monopsonistic labour markets. Equality Act prohibits pay discrimination — reduces gender and ethnicity pay gaps (though gap persists, it has narrowed). Health and safety law reduces workplace injury and illness. Working time directive limits excessive hours exploitation. Unfair dismissal and collective bargaining rights give workers due process and negotiating power. Modern Slavery Act requires supply chain transparency — combats most extreme labour exploitation.</p>
+          <p><strong>Limitations — why legislation may not fully protect workers:</strong> ① Enforcement gaps: HMRC enforces NMW — but resources are limited; wage theft (underpayment, illegal deduction) is widespread especially among migrant workers and in informal sectors. ② Informal economy: heavy employment regulation pushes some employment relationships off-the-books — workers in unregulated informal jobs have no legal protections at all. ③ Classification loopholes: self-employed, gig workers, and agency workers often have fewer rights than employees — employers reclassify workers to avoid obligations. Deliveroo, Uber, Amazon delivery drivers all faced legal battles over employment status. ④ Information asymmetry: workers (especially recent migrants, young workers, those with limited language skills) may not know their legal rights — legislation on paper doesn't translate to protection in practice. ⑤ Global supply chains: UK employment law has no jurisdiction over supplier factories in Bangladesh, Vietnam, or China — legislation protects UK workers but not those making goods sold in UK markets.</p>
+          <p><strong>Evaluation — factors determining effectiveness:</strong> Legislation is most effective where: workers are organised (trade unions provide enforcement channel); workers know their rights; enforcement resources are adequate; employment relationships are formal and traceable. Legislation is least effective in: informal economy, gig economy, global supply chains, and sectors employing migrant workers with limited knowledge of rights.</p>
+          <p><strong>Conclusion:</strong> Employment legislation provides an essential framework that meaningfully protects the majority of UK workers — particularly in formal employment relationships. However, significant gaps in enforcement, worker awareness, and jurisdictional reach mean that the most exploited workers (informal sector, gig economy, global supply chains) receive little practical protection despite the existence of legislation. The effectiveness of employment law depends as much on enforcement capacity and worker empowerment as on the content of the legislation itself. Strengthening enforcement and extending protections to non-standard work forms are the most important near-term priorities.</p>
+        </div>
+        <div class="mark-scheme"><strong>Gig economy and informal economy</strong> are the strongest evaluation points — legislation exists but doesn't reach these workers. Distinguish between legislation on paper and protection in practice. Enforcement resources as a key limit.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q8. Evaluate the case for and against government intervention to reduce discrimination in labour markets.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Case FOR government intervention:</strong> Discrimination is a market failure — workers paid below MRP based on characteristics irrelevant to productivity → allocative inefficiency (resources misallocated) + equity violation. Neoclassical theory (Becker): competitive markets should eliminate taste-based discrimination over time as non-discriminating firms gain a competitive advantage. But statistical discrimination (using group membership as a proxy for productivity information) may persist even in competitive markets → intervention needed to correct systematic information failure. Positive externalities from a diverse workforce → innovation, broader skill base → intervention internalises these. Historical persistence of gender/ethnicity pay gaps decades after legal prohibition shows markets alone cannot eliminate discrimination → ongoing intervention required.</p>
+          <p><strong>Mechanisms of intervention:</strong> Equality Act 2010 (legal prohibition), gender pay gap reporting (transparency pressure), positive action (not quotas) in recruitment, diversity targets in public sector procurement, levelling up education outcomes for disadvantaged groups (addressing root cause of human capital gap). Each has different effectiveness and costs.</p>
+          <p><strong>Case AGAINST heavy intervention:</strong> ① Neoclassical argument: competitive markets will eventually eliminate discrimination (firms that discriminate face higher costs → competitive disadvantage → exit or behaviour change). Intervention is unnecessary if markets are allowed to work. ② Monitoring and enforcement costs: intrusive auditing of hiring and pay decisions imposes compliance costs on all firms, including non-discriminating ones. ③ Risk of overcorrection: strong positive action or quota systems may reduce meritocracy and cause their own allocative inefficiencies. ④ Information gaps: government may not be able to accurately distinguish discrimination from legitimate productivity differences — incorrect intervention harms businesses and the economy.</p>
+          <p><strong>Evaluation:</strong> The neoclassical self-correction argument has been empirically disproven — despite 50+ years of anti-discrimination legislation, significant unexplained pay gaps persist (gender gap: ~15% in UK full-time wages). This suggests structural and unconscious discrimination that competitive markets cannot self-correct. Intervention is necessary but must be designed to: correct genuine discrimination (not productivity differences), minimise compliance burden on compliant firms, and address root causes (education, childcare, parental leave) rather than just symptoms (pay gaps).</p>
+          <p><strong>Conclusion:</strong> The case for government intervention to reduce labour market discrimination is strong — discrimination is a genuine market failure with both efficiency and equity dimensions that markets demonstrably cannot self-correct over any reasonable time horizon. The key debate is not whether to intervene but how — mandatory reporting and transparency measures appear to have more evidence of effectiveness than enforcement-heavy approaches, while addressing root causes (early childhood education, affordable childcare, parental leave design) has the greatest long-run impact.</p>
+        </div>
+        <div class="mark-scheme"><strong>Becker's taste discrimination model</strong> and its empirical failure are the key theoretical frameworks. The persistence of pay gaps despite decades of legislation is the most powerful empirical point. Distinguish types of discrimination (taste-based vs statistical) for top marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q9. Evaluate the view that the limits to government intervention mean it can never successfully correct market failures in product markets.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>The limits (RAIL):</strong> Regulatory capture — Stigler; regulator acts for industry not consumers. Asymmetric information — firm games X factor; regulator makes poor decisions with incomplete data. Inadequate resources — CMA budget vs corporate legal teams; digital market complexity exceeds regulator expertise. Lack of regulatory power — multinationals shift across jurisdictions; fines too small relative to profits; legal challenges delay decisions for years.</p>
+          <p><strong>Case that limits make intervention ineffective:</strong> UK water regulation (Ofwat): price cap regulation has failed to prevent dividend extraction, underinvestment in infrastructure, and sewage dumping — classic example of regulatory capture + information asymmetry simultaneously. Financial regulation pre-2008: FSA (regulatory capture, inadequate resources) failed to prevent systemic risk accumulation. Energy market: Ofgem failed to prevent excessive profits during 2022 energy crisis — regulatory lag meant consumers bore the full burden of price spikes before any intervention.</p>
+          <p><strong>Case that intervention CAN succeed despite limits:</strong> UK competition law: CMA has blocked significant anti-competitive mergers (Sainsbury's/Asda 2019; Facebook/Giphy reversal 2022). EU antitrust: €8bn+ fines on Google demonstrate effective intervention against Big Tech abuse. Minimum wage: UK NLW has genuinely raised incomes with minimal disemployment — demonstrably corrected monopsony market failure. Tobacco advertising ban: effectively reduced smoking rates — consumer information market failure corrected. Drug safety regulation (MHRA): prevents unsafe products reaching market — protects consumers from information asymmetry in pharmaceutical markets.</p>
+          <p><strong>Evaluation — when can intervention succeed?</strong> Intervention is most likely to succeed when: the market failure is well-defined and measurable; the regulator is genuinely independent, well-funded, and technically expert; the regulated industry has limited political leverage; the intervention is designed to correct a specific failure (not a vague welfare objective); and the intervention is regularly reviewed and updated. Intervention fails most often when: regulators are captured, underfunded, or face technically opaque industries.</p>
+          <p><strong>Conclusion:</strong> The limits to intervention (RAIL) are real and significant — they mean intervention frequently falls short of its objectives and sometimes makes things worse. But "never successfully corrects" is far too strong. Documented successes (competition enforcement, minimum wage, drug safety regulation, tobacco advertising restrictions) demonstrate that well-designed, well-resourced, independent intervention can and does correct market failures. The policy challenge is building regulatory institutions that minimise the likelihood of government failure while correcting market failures — not abandoning intervention because perfect outcomes are unachievable.</p>
+        </div>
+        <div class="mark-scheme"><strong>RAIL framework</strong> should be explicitly labelled. The "never" in the question is the evaluative trigger — disprove it with concrete success cases. The comparison between market failure and government failure must acknowledge both are imperfect.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q10. Evaluate the measures a government might use to protect workers and suppliers from the monopsony power of large firms.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Why monopsony is a problem:</strong> Monopsonist buyer drives prices/wages below competitive level → suppliers earn below market prices (reduced investment, quality, viability) → workers paid below MRP → exploitation, poverty wages, poor conditions. Standard welfare analysis: quantity of labour employed (or goods purchased) below competitive level → deadweight welfare loss on the buying side of the market.</p>
+          <p><strong>Minimum wage (worker protection):</strong> Most direct tool — sets a floor below which monopsonist employer cannot suppress wages. In monopsony, minimum wage can raise both wages AND employment (corrects market failure rather than creating unemployment as in competitive markets). Effective but requires enforcement and credible penalty for non-compliance. Limitation: only covers wage exploitation, not working conditions, hours, or employment security.</p>
+          <p><strong>Groceries Supply Code of Practice / Adjudicator (supplier protection):</strong> Limits how large supermarkets treat suppliers — prohibits retrospective price changes, unjustified delisting, excessive shelf space fees. GCA can investigate and fine non-compliant supermarkets. Limitation: voluntary compliance initially; scope limited to grocery sector; global supply chain exploitation not covered. Effectiveness: UK dairy farmers, fruit growers report some improvement in treatment since GCA became operational (2013).</p>
+          <p><strong>Competition law (buyer power investigation):</strong> CMA can investigate and remedy abusive buyer power under market investigation powers. Structural remedies (requiring supermarket to divest buying operations) or behavioural remedies (codes of practice) possible. Limitation: investigations slow and resource-intensive; firms mount legal challenges; remedies may be inadequate relative to ongoing harm.</p>
+          <p><strong>Trade union rights and collective bargaining:</strong> Bilateral monopoly — unions act as countervailing power against monopsonist employer → can raise wages AND employment toward competitive level. Most effective where workers are organised and employer has genuinely dominant market position. Limitation: union density has fallen to ~24% in UK — coverage concentrated in public sector; private sector low-wage workers (where monopsony is most prevalent) often unorganised.</p>
+          <p><strong>Nationalisation:</strong> If buyer power is exercised by a private firm providing an essential service (e.g. dominant employer in a region), nationalisation removes profit motive to exploit workers/suppliers. Limitation: X-inefficiency; fiscal cost; may not be politically feasible for supplier protection.</p>
+          <p><strong>Conclusion:</strong> No single measure fully protects suppliers and workers from monopsony power. The most effective approach combines: minimum wage (worker wages floor), procurement codes enforced by an independent adjudicator (supplier protection), competition law enforcement (structural remedies where appropriate), and support for collective bargaining (countervailing power). The relative effectiveness of each depends on the specific sector — monopsony in low-wage labour markets is best addressed by minimum wage + union rights; monopsony in agricultural supply chains is best addressed by procurement codes + adjudicator enforcement. Comprehensive protection requires all these elements working together.</p>
+        </div>
+        <div class="mark-scheme"><strong>Bilateral monopoly</strong> (union vs monopsonist) is the sophisticated theoretical framework for this question. Groceries Code Adjudicator is the most relevant real-world example of supplier protection. Distinguish labour market monopsony from product market buyer power — both must be covered for full marks.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ESSAY FRAMEWORK -->
+<div class="section-block">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">★</span>
+    <span class="section-title">20-Mark Essay Framework</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="obj-grid">
+      <div class="obj-card"><h4>① Define the Failure</h4><p>Always start by identifying the specific market failure being corrected (monopoly, monopsony, discrimination, immobility). Link the intervention to this failure explicitly.</p></div>
+      <div class="obj-card"><h4>② Argue FOR Intervention</h4><p>Mechanism → expected outcome → evidence. Use price, profit, efficiency, quality, choice framework for product markets.</p></div>
+      <div class="obj-card"><h4>③ Argue AGAINST</h4><p>RAIL framework: Regulatory capture, Asymmetric information, Inadequate resources, Lack of power. At least 2 of 4 in every essay.</p></div>
+      <div class="obj-card"><h4>④ Compare Alternatives</h4><p>Is this intervention better than alternatives? Price cap vs rate of return vs nationalisation. Minimum wage vs trade union rights. Always compare options.</p></div>
+      <div class="obj-card"><h4>⑤ Qualified Conclusion</h4><p>State the CONDITIONS under which intervention succeeds: regulatory independence, resources, industry structure, competitive environment. Never absolute.</p></div>
+    </div>
+    <div class="exam-tip">Key economists and frameworks to name: Stigler (regulatory capture), Averch-Johnson (rate of return over-investment), Becker (taste discrimination), Card & Krueger (minimum wage/monopsony), Baumol (contestability and deregulation). UK policy examples: CMA Sainsbury's/Asda block (2019), Ofwat failure (sewage scandal), GCA groceries code, UK NLW history since 1999. Citing these shows reading beyond the textbook and earns Band 4.</div>
+  </div>
+</div>
+
+</main>
+<a class="back-top" href="#" title="Back to top">↑</a>
+</div>
+
+<script>
+function checkPw(){
+  const v=document.getElementById('pwInput').value.trim();
+  const e=document.getElementById('pwError');
+  if(v==='0099'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('content').style.display='block';
+  } else {
+    e.style.display='block';
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+    setTimeout(()=>{e.style.display='none';},3000);
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')checkPw();});
+function toggleSection(h){
+  const b=h.nextElementSibling;
+  const i=h.querySelector('.toggle-icon');
+  const open=b.style.display!=='none'&&b.style.display!=='';
+  b.style.display=open?'none':'block';
+  i.style.transform=open?'rotate(0deg)':'rotate(180deg)';
+}
+function toggleQ(h){h.nextElementSibling.classList.toggle('open');}
+document.querySelectorAll('.section-body').forEach(b=>b.style.display='block');
+document.querySelectorAll('.toggle-icon').forEach(i=>i.style.transform='rotate(180deg)');
+</script>
+</body>
+</html>
